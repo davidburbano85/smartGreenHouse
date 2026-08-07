@@ -1,0 +1,113 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+import { IAuthRespuesta } from '../../publico/interfaces/IAuthRespuesta';
+import { ENTORNO } from '../../publico/interfaces/IEntorno';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private http = inject(HttpClient);
+
+  private apiUrl = `${ENTORNO.api.urlBase}`;
+  private signUpUrl = `${ENTORNO.api.urlSignUp}`;
+
+  private accessTokenKey = 'accessToken';
+  private refreshTokenKey = 'refreshToken';
+  private userIdKey = 'userId';
+
+
+  login(email: string, password: string): Observable<IAuthRespuesta> {
+    const loginUrl = `${this.apiUrl}/auth/login`;
+    return this.http.post<IAuthRespuesta>(
+      loginUrl,
+      {
+        email,
+        password
+      }
+    ).pipe(
+
+      tap(respuesta => {
+        this.guardarSesion(respuesta);
+      })
+
+    );
+
+  }
+
+  signUp(email: string, password: string): Observable<IAuthRespuesta> {
+    const signUpUrl = `${this.signUpUrl}`;
+
+    console.log('SignUp URL:', signUpUrl);
+
+    return this.http.post<IAuthRespuesta>(signUpUrl, {
+      email,
+      password
+    });
+  }
+
+  private guardarSesion(respuesta: IAuthRespuesta): void {
+
+    localStorage.setItem(
+      this.accessTokenKey,
+      respuesta.accessToken
+    );
+
+    localStorage.setItem(
+      this.refreshTokenKey,
+      respuesta.refreshToken
+    );
+
+    localStorage.setItem(
+      this.userIdKey,
+      respuesta.userId
+    );
+
+  }
+
+  obtenerAccessToken(): string | null {
+
+    return localStorage.getItem(
+      this.accessTokenKey
+    );
+
+  }
+
+
+  obtenerRefreshToken(): string | null {
+
+    return localStorage.getItem(
+      this.refreshTokenKey
+    );
+
+  }
+
+
+  obtenerUserId(): string | null {
+    return localStorage.getItem(
+      this.userIdKey
+    );
+
+  }
+
+
+  cerrarSesion(): void {
+
+    localStorage.removeItem(this.accessTokenKey);
+    localStorage.removeItem(this.refreshTokenKey);
+    localStorage.removeItem(this.userIdKey);
+    console.log("sesion cerrada");
+
+  }
+
+
+  estaAutenticado(): boolean {
+
+    return !!this.obtenerAccessToken();
+
+  }
+
+}
+

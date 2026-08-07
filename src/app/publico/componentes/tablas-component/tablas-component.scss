@@ -1,0 +1,30 @@
+:host{
+    display: block;
+    width: 100%;
+}
+
+.tabla-container{
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;   // Scroll horizontal
+    overflow-y: hidden;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+th,
+td{
+    padding: 8px;
+    border: 1px solid #555;
+    text-align: left;
+    white-space: nowrap; // Mantiene una fila por columna
+}
+
+th{
+    position: sticky;
+    top: 0;
+}

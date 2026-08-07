@@ -1,0 +1,141 @@
+/* ==============================
+   DESPLEGABLE
+============================== */
+
+:host {
+  display: inline-block;
+}
+
+.desplegable {
+  position: relative;
+}
+
+.desplegable-trigger {
+  cursor: pointer;
+}
+
+.desplegable-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  min-width: 220px;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  padding: 10px 10px 10px 30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+
+  z-index: 1000;
+}
+
+.desplegable-panel button {
+  width: 100%;
+  padding: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--color-text);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: background .2s ease, color .2s ease;
+}
+
+.desplegable-panel button:hover {
+  background: linear-gradient(135deg, var(--color-primary), white);
+  color: var(--color-text-inverse);
+}
+
+/* ==============================
+   ESCRITORIO / PORTÁTILES
+   (1025px en adelante)
+============================== */
+
+@media (min-width: 1025px) {
+
+  .desplegable-panel {
+    width: 220px;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+  }
+
+}
+
+/* ==============================
+   TABLET
+   (769px - 1024px)
+============================== */
+
+@media (max-width: 1024px) {
+
+  .desplegable-panel {
+    width: 280px;
+    max-width: calc(100vw - 30px);
+    right: 0;
+    left: auto;
+  }
+
+}
+
+/* ==============================
+   CELULAR
+   (hasta 480px)
+============================== */
+
+@media (max-width: 480px) {
+
+  .desplegable-panel {
+    top: calc(100% + 10px);
+
+    left: 0;
+    right: auto;
+
+    width: 100%;
+    min-width: 220px;
+    max-width: calc(100vw - 20px);
+
+    padding: 10px;
+  }
+
+  .desplegable-panel button {
+    padding: 8px;
+    font-size: 1rem;
+  }
+
+}
+
+/* ==============================
+   CELULARES MUY PEQUEÑOS
+   (hasta 340px)
+============================== */
+
+@media (max-width: 340px) {
+
+  .desplegable-panel {
+    min-width: 180px;
+    max-width: calc(100vw - 16px);
+    padding: 8px;
+  }
+
+  .desplegable-panel button {
+    padding: 8px 6px;
+    font-size: .95rem;
+  }
+
+}

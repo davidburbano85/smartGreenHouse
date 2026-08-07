@@ -1,0 +1,79 @@
+// =================================
+// RESPONSIVE GLOBAL
+// =================================
+
+
+// Ajuste general del documento
+
+html {
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+
+*, 
+*::before, 
+*::after {
+  box-sizing: inherit;
+}
+
+
+// Imágenes adaptables
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+// Contenedores generales
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+// =================================
+// TABLET
+// =================================
+
+@media (max-width: 768px) {
+
+  html {
+    font-size: 15px;
+  }
+
+
+  .container {
+    padding: 0 15px;
+  }
+
+}
+
+
+// =================================
+// CELULAR
+// =================================
+
+@media (max-width: 480px) {
+
+  html {
+    font-size: 14px;
+  }
+
+
+  .container {
+    padding: 0 10px;
+  }
+
+}
+@media (max-width: 480px) {
+
+  button {
+    width: 25%;
+  }
+
+}

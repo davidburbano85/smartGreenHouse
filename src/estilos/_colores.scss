@@ -1,0 +1,33 @@
+// Colores principales de la aplicación
+
+$color-primary: #2563eb;      // Azul principal
+$color-secondary: #64748b;    // Gris azulado
+$color-accent: #14b8a6;       // Color de énfasis
+
+// Estados
+
+$color-success: #1f8d48;      // Verde
+$color-warning: #f59e0b;      // Amarillo/naranja
+$color-danger: #dc2626;       // Rojo
+$color-info: #0ea5e9;         // Azul informativo
+
+// Fondos
+
+$color-background: rgb(224, 227, 226);
+$color-surface: rgb(230, 233, 232);
+
+// Texto
+
+$color-text: #1e293b;
+$color-text-light: #64748b;
+$color-text-inverse: #ffffff;
+
+// Bordes
+
+$color-border: 
+#e2e8f0;
+
+// Sombras
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);

@@ -1,0 +1,7 @@
+@if(cargaService.cargando()){
+  <app-spinner-component></app-spinner-component>
+}
+<app-formulario-component
+  [modo]="'editar'"
+  (enviar)="procesarFormulario($event)">
+</app-formulario-component>

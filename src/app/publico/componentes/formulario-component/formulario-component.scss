@@ -1,0 +1,151 @@
+.formulario-cuerpo {
+    display: flex;
+
+    justify-content: center;
+    /* Centrar horizontalmente */
+    align-items: center;
+    /* Centrar verticalmente */
+    /*organizar en columnas*/
+    flex-direction: column;
+    height: 100vh;
+    /* Ajusta la altura según tus necesidades */
+
+
+}
+
+.formulario-container {
+    display: flex;
+    padding: 20px;
+    /* Color de fondo */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--color-text-light);
+    /* Sombra */
+    max-width: 60%;
+
+    /* Ancho máximo del formulario */
+
+}
+
+.formulario {
+    width: 100%;
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-end;
+    flex-direction: column;
+
+
+}
+
+.formulario-texto {
+    /* Tipo de letra: puedes cambiar por otra familia como Arial, Georgia, etc. */
+    font-family: serif;
+
+    /* Tamaño del título: aumenta o disminuye este valor */
+    font-size: 3rem;
+
+    /* Grosor de la letra: 100 fino - 900 muy grueso */
+    font-weight: 700;
+
+    /* Color principal del texto */
+    color: var(--color-text-light);
+
+    /* Centra el texto horizontalmente */
+    text-align: center;
+
+    /* Espacio entre las letras: positivo separa, negativo junta */
+    letter-spacing: 1px;
+
+    /* Altura entre líneas de texto */
+    line-height: 1.2;
+
+    /* Convierte el texto a mayúsculas (puedes quitarlo si no quieres) */
+    text-transform: uppercase;
+
+    /* Espacio alrededor del título: arriba/abajo y lados */
+    margin: 20px 0;
+
+    /* Sombra del texto: X Y desenfoque color */
+    text-shadow: 2px 9px 5px rgba(0, 0, 0, 0.25);
+
+    /* Transición suave para cambios de estilo */
+    transition: all 0.3s ease;
+}
+
+
+/* Efecto cuando pasas el mouse encima del título */
+.formulario-texto:hover {
+
+    /* Cambia el color al pasar el cursor */
+    color: var(--color-text);
+
+    /* Hace que el título crezca ligeramente */
+    transform: scale(1.25);
+
+    /* Cambia la sombra para darle más profundidad */
+    text-shadow: 3px 3px 8px rgba(17, 84, 230, 0.4);
+}
+.formulario-texto-titulo{
+    /* Tipo de letra: puedes cambiar por otra familia como Arial, Georgia, etc. */
+    font-family: serif;
+
+    /* Tamaño del título: aumenta o disminuye este valor */
+    font-size: 2rem;
+
+    /* Grosor de la letra: 100 fino - 900 muy grueso */
+    font-weight: 700;
+
+    /* Color principal del texto */
+    color: var(--color-text-light);
+
+    /* Centra el texto horizontalmente */
+    text-align: center;
+
+    /* Espacio entre las letras: positivo separa, negativo junta */
+    letter-spacing: 1px;
+
+    /* Altura entre líneas de texto */
+    line-height: 1.2;
+
+    /* Convierte el texto a mayúsculas (puedes quitarlo si no quieres) */
+    text-transform: uppercase;
+
+    /* Espacio alrededor del título: arriba/abajo y lados */
+    margin: 20px 0;
+
+    /* Sombra del texto: X Y desenfoque color */
+    text-shadow: 2px 4px 5px rgba(0, 0, 0, 0.25);
+
+    /* Transición suave para cambios de estilo */
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 520px) {
+
+    .formulario-container {
+        display: flex;
+        padding: 20px;
+        background-color: var(--color-b);
+        /* Color de fondo */
+        border-radius: 8px;
+        box-shadow: 0 4px 6px var(--color-text-light);
+        /* Sombra */
+        max-width: 100%;
+
+        /* Ancho máximo del formulario */
+
+    }
+
+}
+
+@media (max-width: 290px) {
+
+    .formulario-container {
+        display: flex;
+        flex-direction: column; /* Todo en filas verticales */
+        justify-content: center;
+        align-items: center;
+        width: 85%;
+    }
+
+}

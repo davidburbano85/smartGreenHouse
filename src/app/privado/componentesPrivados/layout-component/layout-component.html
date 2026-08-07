@@ -1,0 +1,72 @@
+@if(cargaService.cargando()){
+<app-spinner-component></app-spinner-component>
+}
+
+<main class="contenido">
+  <router-outlet></router-outlet>
+</main>
+
+<div class="layout">
+
+  <!-- Fila 1 -->
+  <header class="header">
+    <app-encabezado-component></app-encabezado-component>
+
+    <!-- <app-header></app-header> -->
+  </header>
+
+  <!-- Fila 2 -->
+  <section class="barra">
+    <!-- <app-toolbar></app-toolbar> -->
+    <app-barra-component (seleccionarAccion)="accionSeleccionada($event)">
+    </app-barra-component>
+
+
+  </section>
+
+  <!-- Fila 3 -->
+  <section class="info-left">
+    <!-- <app-info-1></app-info-1> -->
+    @if (mostrarUsuarios()) {
+
+    <app-usuario-component (datosCargados)="recibirDatos($event)"></app-usuario-component><!--  ese datos no lo escribes aparece solo-->
+
+    }
+
+    @if (mostrarInvernadero()) {
+      <app-invernadero-component (datosCargados)="recibirDatos($event)" ></app-invernadero-component><!--  ese datos no lo escribes aparece solo-->
+    }
+
+    @if( mostrarControladorIoT()) {
+      <app-controlador-io-tcomponent (datosCargados)="recibirDatos($event)"></app-controlador-io-tcomponent><!--  ese datos no lo escribes aparece solo-->
+    }
+
+    
+
+    <app-tablas-component [datos]="datosTabla()"></app-tablas-component>
+
+  </section>
+
+  <section class="info-right">
+     esto es  derecha
+  </section>
+
+  <!-- Fila 4 -->
+  <section class="machine-left">
+    <!-- <app-machine-1></app-machine-1> -->
+  </section>
+
+  <section class="machine-center">
+    <!-- <app-machine-2></app-machine-2> -->
+  </section>
+
+  <section class="machine-right">
+    <!-- <app-machine-3></app-machine-3> -->
+  </section>
+
+  <!-- Fila 5 -->
+  <footer class="footer">
+    <!-- <app-footer></app-footer> -->
+  </footer>
+
+</div>

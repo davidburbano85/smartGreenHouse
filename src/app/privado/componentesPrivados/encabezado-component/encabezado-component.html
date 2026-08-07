@@ -1,0 +1,43 @@
+<header class="encabezado">
+
+  <div class="logo">
+    <h1>Smart Green House </h1>
+
+  </div>
+  <h3 class="bienvenido">Bienvenido  <h2 class="usuario"> {{ usuarioActualService.usuarioActual()?.nombre}} </h2></h3>
+
+  <div class="acciones">
+
+    <div class="accionesder">
+
+      <app-desplegable-component nombreBoton="usuario" [items]="menuUsuario" (seleccionarItem)="ejecutarAccion($event)">
+
+        <span trigger>
+          Usuario
+        </span>
+
+      </app-desplegable-component>
+      <!-- <app-desplegable-component nombreBoton="Invernadero" [items]="menuInvernadero"
+        (seleccionarItem)="ejecutarInvernadero($event)">
+
+        <span trigger>
+          Invernadero
+        </span>
+
+      </app-desplegable-component> -->
+
+    </div>
+
+
+    <div class="accionesizq">
+      <button class="btn-temas" (click)="cambiarTema()">🌙</button>
+    </div>
+
+
+  </div>
+
+
+
+
+
+</header>

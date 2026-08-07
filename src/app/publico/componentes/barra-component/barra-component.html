@@ -1,0 +1,19 @@
+<div class="barra">
+
+
+    @for (boton of botonesUsuario; track boton.id) {
+
+
+        <button
+            type="button"
+            (click)="seleccionar(boton)" class="btn-cancelar">
+
+            {{ boton.nombre }}
+
+        </button>
+
+
+    }
+
+
+</div>

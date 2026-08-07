@@ -1,0 +1,89 @@
+<!-- src/app/publico/formulario-component/formulario-component.html -->
+<h1 class="formulario-texto">BIENVENIDO A SMART GREEN HOUSE</h1>
+
+
+<div class="formulario-cuerpo">
+  <section class="formulario-container">
+
+    <form [formGroup]="formulario" (ngSubmit)="submit()" class="formulario">
+
+      @if (modo() === 'editar') {
+
+      <div class="campo">
+
+        <label>
+          Nombre de usuario
+        </label>
+
+        <input type="text" formControlName="nombre">
+
+      </div>
+
+      }
+
+
+
+
+
+      @if (modo() !== 'editar') {
+
+      @if(modo() === 'registro') {
+      <h3 class="formulario-texto-titulo">Registrate </h3>
+
+      }
+      @if (modo() === 'login') {
+      <h3 class="formulario-texto-titulo">Inicia sesión </h3>
+      
+      }
+
+      <div class="campo">
+
+        <label>
+          Correo electrónico
+        </label>
+
+        <input type="email" formControlName="email">
+
+      </div>
+
+      <div class="campo">
+
+        <label>
+          Contraseña
+        </label>
+
+        <input type="password" formControlName="password">
+
+      </div>
+
+      }
+
+
+      <button type="submit" class="btn-aceptar">
+
+        @switch (modo()) {
+
+        @case ('login') {
+        Iniciar sesión
+        }
+
+        @case ('registro') {
+        Registrarse
+        }
+
+        @case ('editar') {
+        Actualizar
+        }
+
+        }
+
+      </button>
+
+
+
+
+    </form>
+
+  </section>
+
+</div>

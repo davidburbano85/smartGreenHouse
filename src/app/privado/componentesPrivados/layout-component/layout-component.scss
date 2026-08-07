@@ -1,0 +1,189 @@
+@use '../../../../estilos/colores.scss' as *;
+/* ===========================
+   LAYOUT PRINCIPAL
+=========================== */
+
+.layout {
+
+  display: grid;
+
+  width:100%;
+
+  min-height:100vh;
+
+  gap:2px;
+
+  padding:5px;
+
+  box-sizing:border-box;
+
+
+  grid-template-columns: repeat(12, 1fr);
+
+
+  grid-template-rows:
+      auto
+      auto
+      minmax(200px, auto)
+      minmax(200px, auto)
+      auto;
+
+
+  grid-template-areas:
+
+    "header header header header header header header header header header header header"
+
+    "barra barra barra barra barra barra barra barra barra barra barra barra"
+
+    "info1 info1 info1 info1 info1 info1 info1 info2 info2 info2 info2 info2"
+
+    "maq1 maq1 maq1 maq1 maq1 maq2 maq2 maq3 maq3 maq3 maq3 maq3"
+    
+
+    "footer footer footer footer footer footer footer footer footer footer footer footer";
+
+}
+
+.header{
+    grid-area: header;
+
+    width: 100%;
+    min-width: 0;
+
+    display: block;
+}
+
+/* ===========================
+   ÁREAS
+=========================== */
+
+.header {
+  grid-area: header;
+}
+
+.barra {
+  grid-area: barra;
+}
+
+.info-left {
+  grid-area: info1;
+}
+
+.info-right {
+  grid-area: info2;
+}
+
+.machine-left {
+  grid-area: maq1;
+}
+
+.machine-center {
+  grid-area: maq2;
+}
+
+.machine-right {
+  grid-area: maq3;
+}
+
+.footer {
+  grid-area: footer;
+}
+
+/* ===========================
+   SOLO PARA VER EL LAYOUT
+   (BORRAR DESPUÉS)
+=========================== */
+
+.layout > * {
+
+  border: 2px solid rgb(181, 111, 246);
+
+  min-width: 0;
+
+}
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width: 1024px) {
+
+  .layout {
+
+    grid-template-columns:  1fr;
+
+    grid-template-areas:
+      "header "
+      "barra "
+      "info1 "
+      "maq1 "
+      "maq3 "
+      "footer";
+
+  }
+
+}
+
+/* ===========================
+   CELULAR
+=========================== */
+
+@media (max-width: 768px) {
+  .layout {
+    // background-color: yellowgreen;
+    
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "header"
+       "maq1"
+      "maq2"
+      "maq3"
+      "barra"
+      "info1"
+      "info2"
+     
+      "footer";
+
+  }
+
+}
+
+/* ===========================
+   TV Y PANTALLAS MUY GRANDES
+=========================== */
+
+@media (min-width: 1920px) {
+
+  .layout {
+
+    max-width: 2200px;
+
+    margin: auto;
+
+  }
+
+}
+
+
+@media (max-width: 390px) {
+
+  .layout {
+
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "header"
+      "maq1"
+      "maq2"
+      "maq3"
+      "barra"
+      "info1"
+      "info2"
+      
+      "footer";
+
+  }
+ 
+
+}

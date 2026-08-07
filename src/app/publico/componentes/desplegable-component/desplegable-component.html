@@ -1,0 +1,36 @@
+<div class="desplegable-trigger ">
+<div class="desplegable">
+
+    <button
+        type="button"
+        class="btn-desplazamiento"
+        (click)="toggle()">
+        {{nombreBoton()}}
+    </button>
+
+    @if (abierto) {
+
+        <ul class="desplegable-panel">
+
+            @for (item of items(); track item.id) {
+
+                <li>
+
+                    <button
+                        type="button"
+                        (click)="seleccionar(item)">
+
+                        {{ item.nombre }}
+
+                    </button>
+
+                </li>
+
+            }
+
+        </ul>
+
+    }
+
+</div>
+</div>

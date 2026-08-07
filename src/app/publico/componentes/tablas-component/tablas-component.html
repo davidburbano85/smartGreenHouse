@@ -1,0 +1,29 @@
+<div class="tabla-container">
+    <table>
+
+        <thead>
+            <tr>
+                @for (columna of columnas; track columna) {
+                    <th>{{ columna }}</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (fila of datos(); track $index) {
+                <tr
+                    (click)="seleccionar(fila)"
+                    class="fila">
+
+                    @for (columna of columnas; track columna) {
+                        <td>
+                            {{ valorCelda(fila, columna) }}
+                        </td>
+                    }
+
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

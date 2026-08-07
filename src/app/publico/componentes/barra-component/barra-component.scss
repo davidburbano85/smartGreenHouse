@@ -1,0 +1,88 @@
+.barra {
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  overflow-x: auto;
+
+}
+
+
+.barra button {
+
+  flex: 0 0 140px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+
+}
+
+
+/* TV / pantallas grandes */
+@media (min-width: 1920px) {
+
+  .barra button {
+    flex: 0 0 180px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+}
+
+
+/* PC */
+@media (max-width: 1919px) {
+
+  .barra button {
+    flex: 0 0 140px;
+  }
+
+}
+
+
+/* Tablet */
+@media (max-width: 900px) {
+
+  .barra {
+    justify-content: flex-start;
+  }
+
+  .barra button {
+    flex: 0 0 120px;
+    height: 38px;
+  }
+
+}
+
+
+/* Celular */
+@media (max-width: 600px) {
+
+  .barra {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .barra button {
+    flex: 0 0 100px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+}
+
+
+/* Celular pequeño */
+@media (max-width: 380px) {
+
+  .barra button {
+    flex: 0 0 85px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+}

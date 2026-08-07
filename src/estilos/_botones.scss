@@ -1,0 +1,113 @@
+// src/estilos/_botones.scss
+
+// Estilo base para todos los botones
+
+.btn {
+
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.15),
+    0 8px 15px rgba(0, 0, 0, 0.10);
+
+
+  &:hover {
+
+    transform: translateY(-3px);
+
+    filter: brightness(1.15);
+
+    box-shadow:
+      0 8px 12px rgba(0, 0, 0, 0.20),
+      0 15px 25px rgba(0, 0, 0, 0.15);
+  }
+
+
+  &:active {
+
+    transform: translateY(1px);
+
+    filter: brightness(0.95);
+
+    box-shadow:
+      0 3px 5px rgba(0, 0, 0, 0.15);
+  }
+}
+// Aceptar
+.btn-aceptar {
+  @extend .btn;
+
+  background: linear-gradient(
+    155deg,
+    rgb(93, 93, 233),
+    var(--color-success)
+  );
+  width: 100%;
+
+
+  color: var(--color-text-inverse);
+}
+// Cancelars
+.btn-cancelar {
+  @extend .btn;
+
+  background: linear-gradient(
+    115deg,
+    #d5e6d5,
+    rgb(103, 137, 137)
+  );
+
+  color: var(--color-text-inverse);
+  width: 100%;
+}
+// Peligro
+.btn-peligro {
+  @extend .btn;
+  background: linear-gradient(
+    315deg,
+    #f1d5d5,
+    var(--color-danger)
+  );
+
+  color: var(--color-text-inverse);
+}
+// Desplazamiento
+.btn-desplazamiento {
+  @extend .btn;
+
+  background: linear-gradient(
+    315deg,
+    #d0f5f8,
+    var(--color-primary)
+  );
+  width: 100%;
+  color: var(--color-text-inverse);
+}
+
+.btn-temas {
+  @extend .btn;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  background: linear-gradient(
+    305deg,
+    var(--color-background),
+    var(--color-text)
+  );
+
+  color: var(--color-text-inverse);
+}
+

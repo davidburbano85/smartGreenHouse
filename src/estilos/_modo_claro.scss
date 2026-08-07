@@ -1,0 +1,78 @@
+// Tema claro
+@use '../estilos/colores' as *;
+
+// Tema oscuro
+:root {
+
+  // Colores principales
+  --color-primary: #60a5fa;
+  --color-secondary: #94a3b8;
+  --color-accent: #2dd4bf;
+
+
+  // Estados
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #38bdf8;
+
+
+  // Fondos
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+
+
+  // Texto
+  --color-text: #f1f5f9;
+  --color-text-light: #cbd5e1;
+  --color-text-inverse: #0f172a;
+
+
+  // Bordes
+  --color-border: #334155;
+
+
+  // Sombras
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+
+}
+
+
+
+.modo-claro {
+
+  // Colores principales
+  --color-primary: #{$color-primary};
+  --color-secondary: #{$color-secondary};
+  --color-accent: #{$color-accent};
+
+
+  // Estados
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-danger: #{$color-danger};
+  --color-info: #{$color-info};
+
+
+  // Fondos
+  --color-background: #{$color-background};
+  --color-surface: #{$color-surface};
+
+
+  // Texto
+  --color-text: #{$color-text};
+  --color-text-light: #{$color-text-light};
+  --color-text-inverse: #{$color-text-inverse};
+
+
+  // Bordes
+  --color-border: #{$color-border};
+
+
+  // Sombras
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+}
+
+
