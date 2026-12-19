@@ -1,0 +1,64 @@
+<div class="controles-direccion">
+
+
+
+  <!-- s = subir -->
+  <button type="button" class="btn-desplazamiento" (click)="mensaje.set('s'); enviar()" title="Flecha arriba">
+    ↑
+  </button>
+  <!-- a = abajo -->
+  <button type="button" class="btn-desplazamiento" (click)="mensaje.set('a'); enviar()" title="Abajo Z">
+    ↓
+  </button>
+
+  <!-- D = derecha -->
+  <button type="button" class="btn-desplazamiento" (click)="mensaje.set('d'); enviar()" title="Flecha derecha">
+    →
+  </button>
+  <!-- I = izquierda -->
+  <button type="button" class="btn-desplazamiento" (click)="mensaje.set('i'); enviar()" title="Flecha izquierda">
+    ←
+  </button>
+
+  <!-- R = retroceder -->
+  <button type="button" class="btn-desplazamiento" (click)="mensaje.set('r'); enviar()" title="Retroceder">
+    Regresa
+  </button>
+  <!-- f= frente -->
+  <button type="button" class="btn-desplazamiento" (click)="mensaje.set('f'); enviar()" title="Frente">
+    Avanza
+  </button>
+  <!-- h=inicio -->
+  <button type="button" class="btn-aceptar" (click)="mensaje.set('remoto'); enviar()" title="Iniciar">
+    Inicio
+  </button>
+
+  <button type="button" class="btn-peligro" (click)="mensaje.set('t'); enviar()" title="Terminar">
+    Parar
+  </button>
+
+  <button type="button" class="btn-aceptar" (click)="mensaje.set('1'); enviar()" title="Uno">
+   1
+  </button>
+
+  <button type="button" class="btn-aceptar" (click)="mensaje.set('2'); enviar()" title="Dos">
+    2
+  </button>
+
+
+
+</div>
+
+<div class="respuesta-socket">
+
+  @if (estado() === 'enviando') {
+  <p>Enviando...</p>
+  }
+
+  @if (estado() === 'recibido') {
+  <p>{{ respuesta() }}</p>
+  }
+
+  @if (estado() === 'error') {
+  <p>Error al enviar el comando.</p>
+  }

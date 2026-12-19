@@ -1,0 +1,25 @@
+@if (modoSeleccion()) {
+  <section class="controlador-selector" aria-labelledby="controlador-selector-titulo">
+    <h2 id="controlador-selector-titulo">Selecciona un controlador IoT</h2>
+
+    @if (controladorIoT().length > 0) {
+      @for (controlador of controladorIoT(); track controlador.id) {
+        <div class="controlador-selector__item">
+          <div class="controlador-selector__datos">
+            <strong>{{ controlador.nombre }}</strong>
+            <span>{{ controlador.ubicacion }}</span>
+            <span>Referencia: {{ controlador.referencia }}</span>
+          </div>
+          <button
+            type="button"
+            class="btn-aceptar"
+            (click)="seleccionarControladorIoT(controlador)">
+            Seleccionar para actualizar
+          </button>
+        </div>
+      }
+    } @else {
+      <p>No hay un controlador IoT disponible para el invernadero seleccionado.</p>
+    }
+  </section>
+}

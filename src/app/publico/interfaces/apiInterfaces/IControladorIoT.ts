@@ -1,6 +1,6 @@
 export interface IControladorIoT {
-id:string;
-inventarioId:string;
+id:number;
+invernaderoId:number;
 nombre:string;
 ubicacion:string;
 ultimaConexion:string;

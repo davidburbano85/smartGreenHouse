@@ -1,3 +1,5 @@
+import { ModoFormularioFeatures } from "../componentes/formulario-component/formulario-component";
+
 export type ModoFormulario = 'login' | 'registro' | 'editar';
 
 export interface IUsuarioRespuesta {
@@ -9,4 +11,12 @@ export interface IUsuarioRespuesta {
 export interface IEventoFormulario {
   modo: ModoFormulario;
   datos: IUsuarioRespuesta;
+}
+
+export type OperacionCrud = 'crear' | 'actualizar' | 'eliminar';
+
+export interface IEventoFormularioFeatures <T = unknown> {
+  modo: ModoFormularioFeatures;
+  operacion: OperacionCrud;
+  datos: T;
 }

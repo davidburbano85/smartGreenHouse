@@ -1,0 +1,80 @@
+.controles-direccion {
+  display: grid;
+
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(3, 40px);
+
+  gap: 1rem;
+
+  justify-content: center;
+  align-items: center;
+
+  margin: 1.5rem auto;
+}
+
+.btn-desplazamiento{
+    width: auto;
+  display: flex;
+  justify-content: center;
+
+  justify-content: center;
+  align-items: center;
+}
+.btn-aceptar, .btn-peligro{
+    width: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// arriba
+.controles-direccion .btn-desplazamiento:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+// abajo
+.controles-direccion .btn-desplazamiento:nth-child(2) {
+  grid-column: 2;
+  grid-row: 3;
+}
+// derecha
+.controles-direccion .btn-desplazamiento:nth-child(3) {
+  grid-column: 3;
+  grid-row: 2;
+}
+// izquierda
+.controles-direccion .btn-desplazamiento:nth-child(4) {
+  grid-column: 1;
+  grid-row: 2;
+}
+//retroceder
+.controles-direccion .btn-desplazamiento:nth-child(5) {
+  grid-column: 2;
+  grid-row: 4;
+}
+// avanzar
+.controles-direccion .btn-desplazamiento:nth-child(6) {
+  grid-column: 1;
+  grid-row: 4;
+}
+//inicio
+.controles-direccion .btn-aceptar:nth-child(7) {
+  grid-column: 2;
+  grid-row: 2;
+}
+//parar
+.controles-direccion .btn-peligro:nth-child(8) {
+  grid-column: 3;
+  grid-row: 4;
+}
+//uno
+.controles-direccion .btn-secundario:nth-child(9) {
+  grid-column: 1;
+  grid-row: 1;
+}
+//dos
+.controles-direccion .btn-secundario:nth-child(10) {
+  grid-column:3;
+  grid-row: 1;
+}

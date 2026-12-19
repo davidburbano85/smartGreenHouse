@@ -1,8 +1,9 @@
-<!-- src/app/publico/formulario-component/formulario-component.html -->
 <h1 class="formulario-texto">BIENVENIDO A SMART GREEN HOUSE</h1>
 
+@if (!modoFeatures()) {
 
 <div class="formulario-cuerpo">
+
   <section class="formulario-container">
 
     <form [formGroup]="formulario" (ngSubmit)="submit()" class="formulario">
@@ -21,19 +22,14 @@
 
       }
 
-
-
-
-
       @if (modo() !== 'editar') {
 
-      @if(modo() === 'registro') {
-      <h3 class="formulario-texto-titulo">Registrate </h3>
-
+      @if (modo() === 'registro') {
+      <h3 class="formulario-texto-titulo">Regístrate</h3>
       }
+
       @if (modo() === 'login') {
-      <h3 class="formulario-texto-titulo">Inicia sesión </h3>
-      
+      <h3 class="formulario-texto-titulo">Inicia sesión</h3>
       }
 
       <div class="campo">
@@ -58,8 +54,7 @@
 
       }
 
-
-      <button type="submit" class="btn-aceptar">
+      <button type="submit" class="btn-aceptar" [disabled]="formulario.invalid">
 
         @switch (modo()) {
 
@@ -79,11 +74,215 @@
 
       </button>
 
-
-
-
     </form>
 
   </section>
-
 </div>
+
+} @else {
+
+<section class="formulario-container formulario-feature">
+  <form [formGroup]="formulario" (ngSubmit)="submitFeatures()" class="formulario">
+
+    @switch (modoFeatures()) {
+
+    @case ('invernadero') {
+
+    <h3 class="formulario-texto-titulo">
+      Invernadero
+    </h3>
+
+    <div class="campo">
+
+      <label>
+        Nombre
+      </label>
+
+      <input type="text" formControlName="nombre">
+
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Ubicación
+      </label>
+
+      <input type="text" formControlName="ubicacion">
+
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Activo
+      </label>
+
+      <input type="checkbox" formControlName="activo">
+
+    </div>
+
+    <button type="submit" class="btn-aceptar" [disabled]="formulario.invalid">
+      Guardar
+    </button>
+
+    }
+
+    @case ('controlador-io-t') {
+    <h3 class="formulario-texto-titulo">
+      ControladorIoT
+    </h3>
+    <div class="campo">
+      <label>
+        Nombre
+      </label>
+      <input type="text" formControlName="nombre">
+
+    </div>
+
+    <div class="campo">
+      <label>
+        Ubicacion
+      </label>
+      <input type="text" formControlName="ubicacion">
+
+    </div>
+
+
+
+    <div class="campo">
+      <label>
+        Referencia
+      </label>
+      <input type="text" formControlName="referencia">
+
+    </div>
+
+    <div class="campo">
+      <label>
+        Descripcion
+      </label>
+      <input type="text" formControlName="descripcion">
+    </div>
+
+    <div class="campo">
+      <label>
+        Activo
+      </label>
+      <input type="checkbox" formControlName="activo">
+
+    </div>
+
+
+    <button type="submit" class="btn-aceptar" [disabled]="formulario.invalid">
+      Guardar
+    </button>
+
+
+    }
+
+    @case ('instrumento') {
+
+
+
+    <div class="campo">
+
+      @if( referenciaInstrumento()) {
+      <div class="campo">
+        <label>
+          referencia
+        </label>
+
+        <input type="text" formControlName="referencia" placeholder="Ingrese la referencia del instrumento">
+      </div>
+
+      } @else {
+
+      <div class="campo">
+        <label>
+          referencia
+        </label>
+        <select formControlName="id">
+          <option value="" disabled>
+            Selecciona un instrumento
+          </option>
+          @for (instrumento of instrumentoSeleccionado(); track instrumento.id) {
+
+          <option [value]="instrumento.id">
+            {{ instrumento.referencia }}
+          </option>
+          }
+        </select>
+      </div>
+      <div class="campo">
+        <label>
+          nuevareferencia
+        </label>
+        <input type="text" #nuevaReferencia (input)="actualizarReferencia(nuevaReferencia.value)"
+          placeholder="Dejar en blanco si no desea cambiar la referencia">
+
+      </div>
+      }
+
+    </div>
+
+
+
+    <div class="campo">
+
+      <label>
+        Estado
+      </label>
+
+      <input type="text" formControlName="estado">
+
+    </div>
+
+
+    <div class="campo">
+
+      <label>
+        Activo
+      </label>
+
+      <input type="checkbox" formControlName="activo">
+
+    </div>
+
+
+    <div class="campo">
+
+      <label>
+        Tipo de Instrumento
+      </label>
+      <select formControlName="tipoInstrumentoId">
+
+        <option value="" disabled>
+          Selecciona un tipo de instrumento
+        </option>
+        @for (tipo of tiposInstrumentos(); track tipo.id) {
+        <option [value]="tipo.id">
+          {{ tipo.nombre }}
+        </option>
+        }
+      </select>
+
+
+
+
+    </div>
+
+    <button type="submit" class="btn-aceptar" [disabled]="formulario.invalid">
+      Guardar
+    </button>
+
+
+    }
+
+    }
+
+  </form>
+
+</section>
+
+}

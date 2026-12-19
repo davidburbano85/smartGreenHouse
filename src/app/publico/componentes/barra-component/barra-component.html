@@ -1,19 +1,130 @@
 <div class="barra">
 
+    <H2>Base de Datos del Invernadero</H2>
+</div>
+<!-- mostrar u ocultar controles -->
+<div class="barra">
 
+    <button (click)="activarDatos = !activarDatos" class="btn-aceptar">
+        {{ activarDatos ? 'Ocultar' : 'Mostrar' }} Controles
+    </button>
+
+    @if(activarDatos) {
     @for (boton of botonesUsuario; track boton.id) {
 
 
-        <button
-            type="button"
-            (click)="seleccionar(boton)" class="btn-cancelar">
+    <button type="button" (click)="seleccionar(boton)" class="btn-cancelar">
+
+        {{ boton.nombre }}
+
+    </button>
+
+
+    }
+    }
+
+
+
+
+
+
+</div>
+
+
+<div class="barra">
+    <h2> Creacion y Actualización Invernadero</h2>
+</div>
+<!-- creacion y actualizacion de datos  -->
+<div class="barra">
+    <!-- INVERNADERO -->
+    <div>
+        <button (click)="activarInvernadero = !activarInvernadero" class="btn-aceptar">
+            {{ activarInvernadero ? 'Cerrar' : 'Abrir' }} Invernadero
+        </button>
+
+        @if(activarInvernadero) {
+
+        @for (boton of botonesFeaturesInvernadero; track boton.id) {
+
+
+        <button type="button" (click)="seleccionar(boton)" class="btn-cancelar">
 
             {{ boton.nombre }}
 
         </button>
 
 
-    }
+        }
+        }
+    </div>
 
+    <!-- CONTROLADOR IOT -->
+    <div>
+
+        <button (click)="activarIoT = !activarIoT" class="btn-aceptar">
+            {{ activarIoT ? 'Cerrar' : 'Abrir' }} ControladorIoT
+        </button>
+
+        @if(activarIoT) {
+
+        @for (boton of botonesFeaturesControladorIoT; track boton.id) {
+
+
+        <button type="button" (click)="seleccionar(boton)" class="btn-cancelar">
+
+            {{ boton.nombre }}
+
+        </button>
+
+
+        }
+    }
+    </div>
+
+    <!-- INSTRUMENTO -->
+    <div>
+
+        <button (click)="activarInstrumentos = !activarInstrumentos" class="btn-aceptar">
+            {{ activarInstrumentos ? 'Cerrar' : 'Abrir' }} Instrumentos
+        </button>
+
+        @if(activarInstrumentos) {
+
+        @for (boton of botonesFeaturesInstrumento; track boton.id) {
+
+
+        <button type="button" (click)="seleccionar(boton)" class="btn-cancelar">
+
+            {{ boton.nombre }}
+
+        </button>
+
+
+        }
+        }
+    </div>
+
+    <!-- TIPO INSTRUMENTO -->
+    <div>
+
+        <button (click)="activarTipoInsmto = !activarTipoInsmto" class="btn-aceptar">
+            {{ activarTipoInsmto ? 'Cerrar' : 'Abrir' }} Tipo de Instrumento
+        </button>
+
+        @if(activarTipoInsmto) {
+
+        @for (boton of botonesFeaturesTipoInstr; track boton.id) {
+
+
+        <button type="button" (click)="seleccionar(boton)" class="btn-cancelar">
+
+            {{ boton.nombre }}
+
+        </button>
+
+
+        }
+        }
+    </div>
 
 </div>

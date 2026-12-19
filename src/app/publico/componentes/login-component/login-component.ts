@@ -15,7 +15,7 @@ import { SpinnerComponent } from "../spinner-component/spinner-component";
   imports: [
     FormularioComponent,
     SpinnerComponent
-],
+  ],
   templateUrl: './login-component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -42,6 +42,7 @@ export class LoginComponent {
     this.cargaService.mostrar();
     this.authService.login(email, password).pipe(
       switchMap(respuesta => {
+
         localStorage.setItem('accessToken', respuesta.accessToken);
         return this.usuarioService.obtenerPorId(respuesta.userId);
       })
@@ -61,5 +62,44 @@ export class LoginComponent {
       }
     });
   }
+// probarLoginIa(): void {
+
+//   console.log('🚀 Probando conexión con Render...');
+
+//   const accessToken = localStorage.getItem('accessToken');
+
+//   if (!accessToken) {
+//     console.error('❌ No existe accessToken en localStorage');
+//     return;
+//   }
+
+//   fetch('https://iainvernadero.onrender.com/ejecutar', {
+//     method: 'POST',
+//     headers: {
+//       Authorization: `Bearer ${accessToken}`,
+//       'Content-Type': 'application/json'
+//     }
+//   })
+//     .then(async respuesta => {
+
+//       const datos = await respuesta.json();
+
+//       if (!respuesta.ok) {
+//         throw new Error(
+//           `HTTP ${respuesta.status}: ${JSON.stringify(datos)}`
+//         );
+//       }
+
+//       return datos;
+//     })
+//     .then(respuesta => {
+//       console.log('✅ RESPUESTA RENDER:', respuesta);
+//     })
+//     .catch(error => {
+//       console.error('❌ ERROR RENDER:', error);
+//     });
+// }
+
 
 }
+

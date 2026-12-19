@@ -1,0 +1,264 @@
+// inteligencia.component.scss
+
+.contenedor-inteligencia {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+// ======================================================
+// CARGA
+// ======================================================
+
+// ======================================================
+// CONTENEDOR DE CARGA
+// ======================================================
+
+.contenedor-carga {
+  position: relative;
+
+  width: 100%;
+  min-height: 120px;
+  height: 180px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+// ======================================================
+// SPINNER DENTRO DEL CONTENEDOR
+// ======================================================
+
+:host ::ng-deep .contenedor-carga .spinner-container {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+
+  z-index: 1;
+}
+// ======================================================
+// TÍTULOS
+// ======================================================
+
+.titulo-resultados {
+  margin: 0 0 2rem;
+
+  color: var(--color-text);
+
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.titulo-seccion {
+  margin: 0 0 1rem;
+
+  color: var(--color-primary);
+
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// ======================================================
+// SECCIONES
+// ======================================================
+
+.seccion-estadisticas,
+.seccion-metricas,
+.seccion-predicciones {
+  width: 100%;
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+// ======================================================
+// ESTADÍSTICAS
+// ======================================================
+
+.estadistica {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  margin: 0;
+  padding: 0.75rem 0;
+
+  color: var(--color-text-light);
+
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.etiqueta-estadistica {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+// ======================================================
+// MÉTRICAS
+// ======================================================
+
+.metrica {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  margin: 0;
+  padding: 0.75rem 0;
+
+  color: var(--color-text-light);
+
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.etiqueta-metrica {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+// ======================================================
+// PREDICCIONES
+// ======================================================
+
+.seccion-predicciones {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tarjeta-prediccion {
+  width: 100%;
+  padding: 1rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+
+  background-color: var(--color-background);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.dato-prediccion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  margin: 0;
+  padding: 0.625rem 0;
+
+  color: var(--color-text-light);
+
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.etiqueta-prediccion {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+// ======================================================
+// RESPONSIVE
+// ======================================================
+
+@media (max-width: 768px) {
+  .contenedor-inteligencia {
+    padding: 1rem;
+  }
+
+  .titulo-resultados {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .seccion-estadisticas,
+  .seccion-metricas,
+  .seccion-predicciones {
+    padding: 1rem;
+  }
+
+  .estadistica,
+  .metrica,
+  .dato-prediccion {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contenedor-inteligencia {
+    padding: 0.75rem;
+  }
+
+  .titulo-resultados {
+    font-size: 1.35rem;
+  }
+
+  .titulo-seccion {
+    font-size: 1.1rem;
+  }
+
+  .seccion-estadisticas,
+  .seccion-metricas,
+  .seccion-predicciones {
+    padding: 0.875rem;
+    border-radius: 0.5rem;
+  }
+
+  .tarjeta-prediccion {
+    padding: 0.875rem;
+  }
+}

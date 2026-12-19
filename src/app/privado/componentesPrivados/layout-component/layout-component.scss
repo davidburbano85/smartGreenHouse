@@ -1,189 +1,299 @@
-@use '../../../../estilos/colores.scss' as *;
+/* =========================== 
+   LAYOUT PRINCIPAL 
+=========================== */ 
+ 
+.layout { 
+  display: grid; 
+  width: 100%; 
+  min-height: 100vh; 
+  gap: 2px; 
+  padding: 5px; 
+  box-sizing: border-box; 
+ 
+  grid-template-columns: repeat(12, 1fr); 
+ 
+  grid-template-rows: 
+      auto 
+      auto 
+      minmax(200px, auto) 
+      minmax(200px, auto) 
+      auto; 
+ 
+  grid-template-areas: 
+    "header header header header header header header header header header header header" 
+    "barra barra barra barra barra barra barra barra barra barra barra barra" 
+    "info1 info1 info1 info1 info1 info1 info2 info2 info2 info2 info2 info2" 
+    "maq1 maq1 maq1 maq1 maq1 maq2 maq2 maq3 maq3 maq3 maq3 maq3" 
+    "footer footer footer footer footer footer footer footer footer footer footer footer"; 
+} 
+ 
+.header { 
+  grid-area: header; 
+  width: 100%; 
+  min-width: 0; 
+  display: block; 
+} 
+ 
+/* =========================== 
+   ÁREAS 
+=========================== */ 
+ 
+.header { 
+  grid-area: header; 
+} 
+ 
+.texto { 
+  font-weight: bold; 
+  text-align: center; 
+  margin: 0; 
+} 
+ 
+.barra { 
+  grid-area: barra; 
+} 
+ 
+.info-left { 
+  grid-area: info1; 
+} 
+ 
+.info-right { 
+  grid-area: info2; 
+} 
+ 
+.machine-left { 
+  grid-area: maq1; 
+} 
+ 
+.machine-center { 
+  grid-area: maq2; 
+} 
+ 
+.machine-right { 
+  grid-area: maq3; 
+} 
+ 
+.footer { 
+  grid-area: footer; 
+} 
+ 
+/* =========================== 
+   SOLO PARA VER EL LAYOUT 
+=========================== */ 
+ 
+.layout > * { 
+  border: 2px solid var(--color-border); 
+  min-width: 0; 
+} 
+ 
+ 
+/* ===================================================== 
+   1200px 
+   ===================================================== */ 
+ 
+@media (max-width: 1200px) and (min-width: 1025px) { 
+ 
+  .layout { 
+    grid-template-columns: repeat(12, 1fr); 
+ 
+    grid-template-areas: 
+ 
+      "header header header header header header header header header header header header" 
+ 
+      "barra barra barra barra barra barra barra barra barra barra barra barra" 
+ 
+      "info1 info1 info1 info1 info1 info1 info2 info2 info2 info2 info2 info2" 
+ 
+      "maq1 maq1 maq1 maq1 maq1 maq1 maq2 maq2 maq2 maq3 maq3 maq3" 
+ 
+      "footer footer footer footer footer footer footer footer footer footer footer footer"; 
+  } 
+ 
+} 
+ 
+ 
+/* ===================================================== 
+   TABLET - 980px 
+   ===================================================== */ 
+ 
+@media (max-width: 1024px) and (min-width: 769px) { 
+ 
+  .layout { 
+    grid-template-columns: repeat(2, 1fr); 
+ 
+    grid-template-areas: 
+ 
+      "header header" 
+ 
+      "barra barra" 
+ 
+      "info1 info2" 
+ 
+      "maq1 maq2" 
+ 
+      "maq3 maq3" 
+ 
+      "footer footer"; 
+  } 
+ 
+} 
+ 
+ 
+/* =========================== 
+   CELULAR 
+=========================== */ 
+ 
+@media (max-width: 768px) { 
+ 
+  .layout { 
+ 
+    grid-template-columns: 1fr; 
+ 
+    grid-template-areas: 
+ 
+      "header" 
+      "maq1" 
+      "maq2" 
+      "maq3" 
+      "barra" 
+      "info1" 
+      "info2" 
+      "footer"; 
+  } 
+ 
+} 
+ 
+ 
+/* =========================== 
+   TV Y PANTALLAS MUY GRANDES 
+=========================== */ 
+ 
+@media (min-width: 1920px) { 
+ 
+  .layout { 
+    max-width: 2200px; 
+    margin: auto; 
+  } 
+ 
+} 
+ 
+ 
+/* =========================== 
+   CELULARES PEQUEÑOS 
+=========================== */ 
+ 
+@media (max-width: 390px) { 
+ 
+  .layout { 
+ 
+    grid-template-columns: 1fr; 
+ 
+    grid-template-areas: 
+ 
+      "header" 
+      "maq1" 
+      "maq2" 
+      "maq3" 
+      "barra" 
+      "info1" 
+      "info2" 
+      "footer"; 
+  } 
+ 
+}
+
+
 /* ===========================
-   LAYOUT PRINCIPAL
+   SELECT INVERNADERO
 =========================== */
 
-.layout {
-
-  display: grid;
-
-  width:100%;
-
-  min-height:100vh;
-
-  gap:2px;
-
-  padding:5px;
-
-  box-sizing:border-box;
-
-
-  grid-template-columns: repeat(12, 1fr);
-
-
-  grid-template-rows:
-      auto
-      auto
-      minmax(200px, auto)
-      minmax(200px, auto)
-      auto;
-
-
-  grid-template-areas:
-
-    "header header header header header header header header header header header header"
-
-    "barra barra barra barra barra barra barra barra barra barra barra barra"
-
-    "info1 info1 info1 info1 info1 info1 info1 info2 info2 info2 info2 info2"
-
-    "maq1 maq1 maq1 maq1 maq1 maq2 maq2 maq3 maq3 maq3 maq3 maq3"
-    
-
-    "footer footer footer footer footer footer footer footer footer footer footer footer";
-
+.desplegable {
+  position: relative;
 }
 
-.header{
-    grid-area: header;
+.desplegable select {
+  width: 220px;
+  max-width: 100%;
 
-    width: 100%;
-    min-width: 0;
+  padding: 10px 38px 10px 12px;
 
-    display: block;
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  font: inherit;
+  cursor: pointer;
+
+  outline: none;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
 }
+
+.desplegable select:hover {
+  border-color: var(--color-primary);
+}
+
+.desplegable select:focus {
+  border-color: var(--color-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, .08);
+}
+
+.desplegable select option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
 
 /* ===========================
-   ÁREAS
-=========================== */
-
-.header {
-  grid-area: header;
-}
-
-.barra {
-  grid-area: barra;
-}
-
-.info-left {
-  grid-area: info1;
-}
-
-.info-right {
-  grid-area: info2;
-}
-
-.machine-left {
-  grid-area: maq1;
-}
-
-.machine-center {
-  grid-area: maq2;
-}
-
-.machine-right {
-  grid-area: maq3;
-}
-
-.footer {
-  grid-area: footer;
-}
-
-/* ===========================
-   SOLO PARA VER EL LAYOUT
-   (BORRAR DESPUÉS)
-=========================== */
-
-.layout > * {
-
-  border: 2px solid rgb(181, 111, 246);
-
-  min-width: 0;
-
-}
-
-/* ===========================
-   TABLET
+   SELECT - TABLET
 =========================== */
 
 @media (max-width: 1024px) {
 
-  .layout {
-
-    grid-template-columns:  1fr;
-
-    grid-template-areas:
-      "header "
-      "barra "
-      "info1 "
-      "maq1 "
-      "maq3 "
-      "footer";
-
+  .desplegable select {
+    width: 280px;
+    max-width: calc(100vw - 30px);
   }
 
 }
+
 
 /* ===========================
-   CELULAR
+   SELECT - CELULAR
 =========================== */
 
-@media (max-width: 768px) {
-  .layout {
-    // background-color: yellowgreen;
-    
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
 
-    grid-template-areas:
-      "header"
-       "maq1"
-      "maq2"
-      "maq3"
-      "barra"
-      "info1"
-      "info2"
-     
-      "footer";
+  .desplegable select {
+    width: 100%;
+    min-width: 220px;
+    max-width: calc(100vw - 20px);
 
+    padding: 8px 34px 8px 10px;
+    font-size: 1rem;
   }
 
 }
+
 
 /* ===========================
-   TV Y PANTALLAS MUY GRANDES
+   SELECT - CELULARES MUY PEQUEÑOS
 =========================== */
 
-@media (min-width: 1920px) {
+@media (max-width: 340px) {
 
-  .layout {
+  .desplegable select {
+    min-width: 180px;
+    max-width: calc(100vw - 16px);
 
-    max-width: 2200px;
-
-    margin: auto;
-
+    padding: 8px 30px 8px 8px;
+    font-size: .95rem;
   }
-
-}
-
-
-@media (max-width: 390px) {
-
-  .layout {
-
-    grid-template-columns: 1fr;
-
-    grid-template-areas:
-      "header"
-      "maq1"
-      "maq2"
-      "maq3"
-      "barra"
-      "info1"
-      "info2"
-      
-      "footer";
-
-  }
- 
 
 }

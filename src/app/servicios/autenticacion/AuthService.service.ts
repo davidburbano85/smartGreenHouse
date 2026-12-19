@@ -2,17 +2,21 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { IAuthRespuesta } from '../../publico/interfaces/IAuthRespuesta';
-import { ENTORNO } from '../../publico/interfaces/IEntorno';
+import { ENTORNO, ENTORNO_IA } from '../../publico/interfaces/IEntorno';
+import { InvernaderoYControlService } from '../estados/invernaderoYControl.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private invernaderocontroladorIoTService = inject(InvernaderoYControlService);
 
   private http = inject(HttpClient);
 
   private apiUrl = `${ENTORNO.api.urlBase}`;
   private signUpUrl = `${ENTORNO.api.urlSignUp}`;
+  private IaUrl=`${ENTORNO_IA.api.urlBase}`;
+
 
   private accessTokenKey = 'accessToken';
   private refreshTokenKey = 'refreshToken';
@@ -34,6 +38,18 @@ export class AuthService {
       })
 
     );
+
+  }
+
+  loginIa(email: string, password: string): Observable<any> {
+    const loginUrl = `${this.IaUrl}/login`;
+    return this.http.post(
+      loginUrl,
+      {
+        email,
+        password
+      }
+    )
 
   }
 
@@ -98,6 +114,7 @@ export class AuthService {
     localStorage.removeItem(this.accessTokenKey);
     localStorage.removeItem(this.refreshTokenKey);
     localStorage.removeItem(this.userIdKey);
+    this.invernaderocontroladorIoTService.limpiarContexto();
     console.log("sesion cerrada");
 
   }

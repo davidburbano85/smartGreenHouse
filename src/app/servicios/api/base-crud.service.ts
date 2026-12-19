@@ -35,6 +35,18 @@ export abstract class BaseCrudService<T> {
         );
     }
 
+    crearConTokenControlador<R = T>(
+        data: unknown,
+        token: string
+    ): Observable<R> {
+
+        return this.http.post<R>(
+            `${this.endpoint}?token=${token}`,
+            data
+        );
+
+    }
+
 
     actualizar<R = T>(id: string, data: Partial<T>): Observable<R> {
         return this.http.put<R>(`${this.endpoint}/${id}`,

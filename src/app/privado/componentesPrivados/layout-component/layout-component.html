@@ -8,65 +8,157 @@
 
 <div class="layout">
 
-  <!-- Fila 1 -->
+  <!-- ENCABEZADO -->
   <header class="header">
+
     <app-encabezado-component></app-encabezado-component>
 
-    <!-- <app-header></app-header> -->
+    <h3>Selecciona un invernadero</h3>
+
+    <div class="desplegable-trigger">
+      <div class="desplegable">
+
+        <select id="invernadero" (change)="seleccionarInvernadero($any($event.target).value)">
+          <option value="">
+            -- Selecciona --
+          </option>
+
+          @for (inv of contexto.invernaderos(); track inv.id) {
+          <option [value]="inv.id">
+            {{ inv.nombre }}
+          </option>
+          }
+        </select>
+
+      </div>
+    </div>
+
   </header>
 
-  <!-- Fila 2 -->
+  <!-- BARRA DE CONTROLES -->
   <section class="barra">
+    <h1 class="texto">Controles de Datos</h1>
     <!-- <app-toolbar></app-toolbar> -->
-    <app-barra-component (seleccionarAccion)="accionSeleccionada($event)">
+    <app-barra-component 
+    (cambiarReferencia)="cambiarReferenciaInstrumento($event)"
+    (seleccionarAccion)="accionSeleccionada($event)">
+
     </app-barra-component>
+    <button (click)="abrirInteligencia()" class="btn-desplazamiento">
+
+      Activar o Desactivar Inteligencia
+    </button>
+
 
 
   </section>
 
-  <!-- Fila 3 -->
+  <!-- TABLAS DE DATOS -->
   <section class="info-left">
+
+    <h1 class="texto">Tablas de Datos</h1>
     <!-- <app-info-1></app-info-1> -->
     @if (mostrarUsuarios()) {
 
-    <app-usuario-component (datosCargados)="recibirDatos($event)"></app-usuario-component><!--  ese datos no lo escribes aparece solo-->
-
+    <app-usuario-component (datosCargados)="recibirDatos($event)">
+    </app-usuario-component><!--  ese datos no lo escribes aparece solo-->
     }
 
     @if (mostrarInvernadero()) {
-      <app-invernadero-component (datosCargados)="recibirDatos($event)" ></app-invernadero-component><!--  ese datos no lo escribes aparece solo-->
+    <app-invernadero-component
+      (datosCargados)="recibirDatos($event)"></app-invernadero-component><!--  ese datos no lo escribes aparece solo-->
     }
 
     @if( mostrarControladorIoT()) {
-      <app-controlador-io-tcomponent (datosCargados)="recibirDatos($event)"></app-controlador-io-tcomponent><!--  ese datos no lo escribes aparece solo-->
+    <app-controlador-io-tcomponent
+      (datosCargados)="recibirDatos($event)"></app-controlador-io-tcomponent><!--  ese datos no lo escribes aparece solo-->
+    }
+    @if( mostrarTipoInstrumentos()) {
+    <app-tipo-instrumento-component
+      (tipoInstrumentoCargado)="recibirDatos($event)"></app-tipo-instrumento-component><!--  ese datos no lo escribes aparece solo-->
+    }
+    @if( mostrarInstrumentos()) {
+    <app-instrumento-component [cargarLista]="true" (datosCargados)="recibirDatos($event)">
+    </app-instrumento-component>
+    }
+    @if( mostrarMediciones()) {
+    <app-mediciones-component
+      (medicionesCargadas)="recibirDatos($event)"></app-mediciones-component><!--  ese datos no lo escribes aparece solo-->
     }
 
-    
 
     <app-tablas-component [datos]="datosTabla()"></app-tablas-component>
 
   </section>
 
+  <!-- FORMULARIO DE DATOS   -->
   <section class="info-right">
-     esto es  derecha
+
+    <h1>Creacion y Edicion de Datos</h1>
+
+
+
+    @if (mostrarFormularioFeature()) {
+
+    <app-formulario-component 
+      [tiposInstrumentos]="tiposInstrumentos()" 
+      [modoFeatures]="modoFormularioFeature()"
+      [datosInicialesFeatures]="datosFormularioFeature()" 
+      [operacion]="operacionFormularioFeature()"
+      [instrumentoSeleccionado]="instrumentos()"
+      [referenciaInstrumento]="referenciaInstrumento()"
+      (enviarFeatures)="recibirFormularioFeature($event)"
+      >
+    </app-formulario-component>
+
+    }
+    <app-invernadero-component hidden (invernaderoCargado)="recibirInvernadero($event)">
+    </app-invernadero-component>
+
+    <app-controlador-io-tcomponent hidden (controladorIoTCargado)="recibirControladorIoT($event)">
+    </app-controlador-io-tcomponent>
+
+    <app-instrumento-component hidden 
+      [cargarLista]="true"
+      (tipoInstrumentosCargados)="recibirListaTiposInstrumentos($event)"
+      (instrumentoCargado)="recibirListaInstrumentos($event)">
+    </app-instrumento-component>
+
+    <app-tipo-instrumento-component hidden (tipoInstrumentoCargado)="recibirTipoInstrumento($event)">
+    </app-tipo-instrumento-component>
+
+    <app-mediciones-component hidden (medicionesCargadas)="recibirMediciones($event)">
+    </app-mediciones-component>
+
+
+
   </section>
 
-  <!-- Fila 4 -->
+
+  <!-- CAMARA -->
   <section class="machine-left">
-    <!-- <app-machine-1></app-machine-1> -->
+
+    <h1>Camara </h1>
   </section>
 
+  <!-- MANEJO REMOTO -->
   <section class="machine-center">
-    <!-- <app-machine-2></app-machine-2> -->
+    <h1>Manejo Remoto</h1>
+    <app-socket-component></app-socket-component>
   </section>
 
-  <section class="machine-right">
-    <!-- <app-machine-3></app-machine-3> -->
+
+  <!-- INTELIGENCIA ARTIFICIAL -->
+  <section class="machine-right" [hidden]="!activarComponente">
+
+    <app-inteligencia-component></app-inteligencia-component>
+
+
   </section>
 
-  <!-- Fila 5 -->
+  <!-- PIE DE PAGINA -->
   <footer class="footer">
-    <!-- <app-footer></app-footer> -->
+    <app-footer-component></app-footer-component>
   </footer>
 
 </div>

@@ -12,5 +12,6 @@ import { IUsuario } from '../../publico/interfaces/apiInterfaces/IUsuario';
 export class UsuarioService extends BaseCrudService<IUsuario> {
 
   protected override endpoint =`${ENTORNO.api.urlBase}/Usuario`;
+  protected override endpointSecundario = `${ENTORNO.api.urlBase}/Usuario`;
  
 }

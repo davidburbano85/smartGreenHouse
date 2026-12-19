@@ -5,13 +5,14 @@ import { DesplegableItem } from "../../publico/interfaces/IDesplegableItem";
     providedIn: 'root'
 })
 export class MenuService {
+
     menuUsuario(): DesplegableItem[] {
         return [
             {
                 id: 'iniciarSesion',
                 nombre: 'Iniciar Sesion'
             },
-        
+
             {
                 id: 'cerrarSesion',
                 nombre: 'Cerrar sesion'
@@ -29,15 +30,6 @@ export class MenuService {
 
     }
 
-    // menuInvernadero(): DesplegableItem[] {
-    //     return [
-    //         {
-    //             id: 'invernadero',
-    //             nombre: 'Invernadero'
-
-    //         }
-    //     ]
-    // }
 
     menuUsuarioPrivado(): DesplegableItem[] {
         return [
@@ -51,22 +43,81 @@ export class MenuService {
             },
             {
                 id: 'mostrarControladorIot',
-                nombre: ' Controlador IoT'
+                nombre: ' Control IoT'
             },
             {
                 id: 'mostrarInstrumentos',
-                nombre: 'Sensores Instrumentos'
+                nombre: 'Instrumentos'
+            },
+            {
+                id: 'mostrarTipoInstrumentos',
+                nombre: 'Tipo de Inst'
             },
             {
                 id: 'mostrarMediciones',
                 nombre: 'Mediciones'
             },
-            {
-                id: 'mostrarIA',
-                nombre: 'Inteligencia Artificial'
-            }
+
 
 
         ];
+
+
     }
+
+    menuFeaturesInvernadero(): DesplegableItem[] {
+        return [
+            {
+                id: 'ModuloInvernadero',
+                nombre: ' Crear Invernadero'
+            },
+            {
+                id: 'actualizarInvernadero',
+                nombre: 'Actualizar Invernadero'
+            }
+        ];
+    }
+
+    menuFeaturesControladorIoT(): DesplegableItem[] {
+        return [
+
+            {
+                id: 'crearControladorIot',
+                nombre: 'Crear ControlIoT'
+            },
+            {
+                id: 'actualizarControladorIot',
+                nombre: 'actualizar ControlIot'
+            }
+        ];
+    }
+
+    menuFeaturesIntrumentos(): DesplegableItem[] {
+        return [
+
+
+            {
+                id: 'crearInstrumento',
+                nombre: 'Crear Insmto'
+            },
+            {
+                id: 'actualizarInstrumento',
+                nombre: 'Actualizar Inmsto'
+            }
+        ];
+    }
+
+    menuFeaturesTipoInstrumento(): DesplegableItem[] {
+        return [
+            {
+                id: 'crearTipoInstrumento',
+                nombre: 'Crear T.Insmto'
+            },
+            {
+                id: 'actualizarTipoInstrumento',
+                nombre: 'Actualizar T. Insmto'
+            }
+        ];
+    }
+
 }

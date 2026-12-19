@@ -1,0 +1,188 @@
+.footer {
+  width: 100%;
+  box-sizing: border-box;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border-top: 1px solid var(--color-border);
+
+  box-shadow: var(--shadow-sm);
+
+  padding: 18px 20px;
+
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+.footer-contenido {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  text-align: center;
+}
+
+.footer-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.footer-titulo {
+  color: var(--color-primary);
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.footer-autor {
+  color: var(--color-text);
+
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.footer-texto {
+  color: var(--color-text-light);
+
+  font-size: .85rem;
+}
+
+.footer-separador {
+  color: var(--color-accent);
+
+  font-size: .9rem;
+  font-weight: bold;
+}
+
+.footer-linea {
+  width: 45px;
+  height: 2px;
+
+  margin: 2px 0;
+
+  background: var(--color-accent);
+
+  border-radius: 10px;
+}
+
+.footer-copy {
+  color: var(--color-text-light);
+
+  font-size: .75rem;
+
+  opacity: .75;
+}
+
+
+/* ===========================
+   TABLET Y SUPERIOR
+   769px EN ADELANTE
+=========================== */
+
+@media (min-width: 769px) {
+
+  .footer {
+    padding: 16px 25px;
+  }
+
+  .footer-contenido {
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .footer-info {
+    flex-wrap: nowrap;
+  }
+
+  .footer-linea {
+    width: 1px;
+    height: 22px;
+
+    margin: 0;
+  }
+
+  .footer-copy {
+    white-space: nowrap;
+  }
+
+}
+
+
+/* ===========================
+   CELULAR
+   HASTA 768px
+=========================== */
+
+@media (max-width: 768px) {
+
+  .footer {
+    padding: 18px 15px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .footer-separador {
+    display: none;
+  }
+
+  .footer-titulo {
+    font-size: .95rem;
+  }
+
+  .footer-autor {
+    font-size: .85rem;
+  }
+
+  .footer-texto {
+    font-size: .8rem;
+  }
+
+}
+
+
+/* ===========================
+   CELULARES PEQUEÑOS
+   HASTA 390px
+=========================== */
+
+@media (max-width: 390px) {
+
+  .footer {
+    padding: 15px 10px;
+  }
+
+  .footer-titulo {
+    font-size: .9rem;
+  }
+
+  .footer-autor {
+    font-size: .8rem;
+  }
+
+  .footer-texto {
+    font-size: .75rem;
+  }
+
+  .footer-copy {
+    font-size: .7rem;
+  }
+
+}

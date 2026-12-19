@@ -9,3 +9,14 @@ export const ENTORNO = {
   }
 
 } as const;
+
+export const ENTORNO_IA  = {
+
+api: {
+
+  urlBase: 'https://iainvernadero.onrender.com',
+  urlSignUp: 'https://iainvernadero.onrender.com/signup'
+}
+
+
+}

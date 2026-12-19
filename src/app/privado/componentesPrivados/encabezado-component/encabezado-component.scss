@@ -10,9 +10,8 @@
 
   padding: 0px;
 
-  color: var(--color-text);
 
-  border-bottom: 1px solid var(--color-border);
+  // border-bottom: 1px solid var(--color-border);
 
 
   box-shadow:
@@ -32,7 +31,6 @@
 
   font-weight: 700;
 
-  color: var(--color-primary);
 
 
 }
@@ -55,14 +53,12 @@
 .usuario {
   text-transform: uppercase;
 
-  color: var(--color-primary);
   padding: 15px;
 
 }
 
 .bienvenido {
 
-  color: var(--color-primary);
   padding: 15px;
 
 }
@@ -84,7 +80,7 @@
 
     padding: 15px;
 
-    border: none;
+    // border: none;
 
 
 

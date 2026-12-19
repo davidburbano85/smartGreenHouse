@@ -1,0 +1,32 @@
+.controlador-selector {
+  display: grid;
+  gap: 1rem;
+}
+
+.controlador-selector__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.controlador-selector__datos {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.controlador-selector__item .btn-aceptar {
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .controlador-selector__item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

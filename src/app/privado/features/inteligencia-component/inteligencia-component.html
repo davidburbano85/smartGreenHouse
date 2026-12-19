@@ -1,0 +1,108 @@
+<div class="contenedor-inteligencia">
+
+  @if (cargando()) {
+  <div class="contenedor-carga" [hidden]="cargando()">
+
+    <app-spinner-component></app-spinner-component>
+  </div>
+
+  }
+
+  @if (resultado(); as datos) {
+
+  <h2 class="titulo-resultados">Resultados de Inteligencia Artificial</h2>
+
+  <section class="seccion-estadisticas">
+
+    <h3 class="titulo-seccion">Estadísticas</h3>
+
+    <p class="estadistica">
+      <strong class="etiqueta-estadistica">Cantidad de registros:</strong>
+      {{ datos.estadisticas.cantidad_registros }}
+    </p>
+
+    <p class="estadistica">
+      <strong class="etiqueta-estadistica">Promedio:</strong>
+      {{ datos.estadisticas.promedio }}
+    </p>
+
+    <p class="estadistica">
+      <strong class="etiqueta-estadistica">Mínimo:</strong>
+      {{ datos.estadisticas.minimo }}
+    </p>
+
+    <p class="estadistica">
+      <strong class="etiqueta-estadistica">Máximo:</strong>
+      {{ datos.estadisticas.maximo }}
+    </p>
+
+    <p class="estadistica">
+      <strong class="etiqueta-estadistica">Desviación:</strong>
+      {{ datos.estadisticas.desviacion }}
+    </p>
+
+  </section>
+
+  <section class="seccion-metricas">
+
+    <h3 class="titulo-seccion">Métricas del modelo</h3>
+
+    <p class="metrica">
+      <strong class="etiqueta-metrica">Accuracy:</strong>
+      {{ datos.metricas.accuracy }}
+    </p>
+
+    <p class="metrica">
+      <strong class="etiqueta-metrica">Precision:</strong>
+      {{ datos.metricas.precision }}
+    </p>
+
+    <p class="metrica">
+      <strong class="etiqueta-metrica">Recall:</strong>
+      {{ datos.metricas.recall }}
+    </p>
+
+    <p class="metrica">
+      <strong class="etiqueta-metrica">F1:</strong>
+      {{ datos.metricas.f1 }}
+    </p>
+
+  </section>
+
+  <section class="seccion-predicciones">
+
+    <h3 class="titulo-seccion">Predicciones</h3>
+
+    @for (prediccion of datos.predicciones; track prediccion.instrumento_id) {
+
+    <article class="tarjeta-prediccion">
+
+      <p class="dato-prediccion">
+        <strong class="etiqueta-prediccion">Instrumento:</strong>
+        {{ prediccion.instrumento_id }}
+      </p>
+
+      <p class="dato-prediccion">
+        <strong class="etiqueta-prediccion">Estado:</strong>
+        {{ prediccion.estado }}
+      </p>
+
+      <p class="dato-prediccion">
+        <strong class="etiqueta-prediccion">Confianza:</strong>
+        {{ prediccion.confianza }}%
+      </p>
+
+      <p class="dato-prediccion">
+        <strong class="etiqueta-prediccion">Motivo:</strong>
+        {{ prediccion.motivo }}
+      </p>
+
+    </article>
+
+    }
+
+  </section>
+
+  }
+
+</div>

@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { DesplegableComponent } from '../../../publico/componentes/desplegable-component/desplegable-component';
 import { AuthService } from '../../../servicios/autenticacion/AuthService.service';
 import { UsuarioActualService } from '../../../servicios/estados/usuario-actual.service';
+import { LoginComponent } from "../../../publico/componentes/login-component/login-component";
 
 @Component({
   selector: 'app-encabezado-component',

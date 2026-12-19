@@ -1,4 +1,5 @@
 import { Component, input, output } from '@angular/core';
+import { nombreColumna } from '../../utils/cambio-nombre-variables-mapper';
 
 @Component({
   selector: 'app-tablas-component',
@@ -30,7 +31,8 @@ export class TablasComponent {
   // qué hacer con esa información.
   seleccionarFila = output<object>();
 
-
+//vamos a hacer mapper en el html
+nombreColumna=nombreColumna;
 
   // Obtiene automáticamente las columnas
   // usando las propiedades del primer objeto recibido.

@@ -5,6 +5,8 @@ import { Injectable, signal } from "@angular/core";
     providedIn: 'root'
 })
 export class CargaService {
+
+    //esto es para los temas claro y oscuro
     private estado = signal(false);
     cargando = this.estado.asReadonly();
 
