@@ -41,14 +41,18 @@ export class InstrumentoComponent {
     //  cada vez que cambian las señales que se utilizan dentro de él. En este caso,
     //  se utiliza para recargar la lista de instrumentos cuando cambia el invernadero seleccionado.
     const invernaderoId = this.context.invernaderoIdActual();
-    untracked(() => {
-      if (!invernaderoId) {
-        this.instrumentos = [];
+    //invernaderoIdActual es una señal que contiene el id del invernadero seleccionado.
+    untracked(() => {//untracked es una función que permite ejecutar un bloque de código sin que se 
+      //registre como una dependencia del efecto. esto sirve para evitar que el efecto se 
+      // ejecute cuando cambian otras señales que no son relevantes para la lógica del efecto.
+      if (!invernaderoId) {//si no hay un invernadero seleccionado, se limpia la lista de instrumentos y se emiten eventos vacíos.
+        this.instrumentos = [];//se limpia la lista de instrumentos para que no se muestre ningún instrumento en la tabla.
         this.datosCargados.emit([]);
-        this.instrumentoCargado.emit([]);
-        return;
+        this.instrumentoCargado.emit([]);//tambien se emite un evento vacío para que el componente que escucha este evento sepa que no hay instrumentos cargados.
+        return;//si no hay un invernadero seleccionado, se termina la ejecución del efecto.
       }
-      this.obtenerInstrumentos();
+      this.obtenerInstrumentos();//si hay un invernadero seleccionado, se llama a la función obtenerInstrumentos
+      //para cargar la lista de instrumentos del invernadero seleccionado.
     });
   });
 
@@ -79,6 +83,11 @@ export class InstrumentoComponent {
   }
 
   cargarInstrumentos(instrumentos: IInstrumento[]): void {
+    //esta función se encarga de cargar la lista de instrumentos en la señal instrumentos y emitir los eventos correspondientes.
+    //recibe como parámetro un array de instrumentos y lo asigna a la señal instrumentos.
+    //  Luego, mapea cada instrumento a un objeto que contiene solo los datos necesarios para 
+    // mostrar en la tabla y emite el evento datosCargados con la lista de objetos mapeados. Finalmente, emite el evento 
+    // instrumentoCargado con la lista completa de instrumentos.
 
     this.instrumentos = instrumentos;
     const instrumentosTabla = instrumentos.map(instrumentoTablaMapper);

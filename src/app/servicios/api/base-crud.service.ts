@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -32,6 +32,15 @@ export abstract class BaseCrudService<T> {
         return this.http.post<R>(
             this.endpoint,
             data
+        );
+    }
+
+    obtenerPorToken<R = T>(token: string): Observable<R> {
+        const params = new HttpParams().set('token', token);
+
+        return this.http.get<R>(
+            this.endpoint,
+            { params }
         );
     }
 

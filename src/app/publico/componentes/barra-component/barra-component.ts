@@ -49,6 +49,12 @@ export class BarraComponent {
     if(item.id==='actualizarInstrumento'){
       this.cambiarReferencia.emit(false);
     }
+    if(item.id==='crearTipoInstrumento'){
+      this.cambiarReferencia.emit(true);
+    }
+    if(item.id==='actualizarTipoInstrumento'){
+      this.cambiarReferencia.emit(false);
+    }
 
     this.seleccionarAccion.emit(item);
 

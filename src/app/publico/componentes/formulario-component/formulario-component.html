@@ -279,6 +279,94 @@
 
     }
 
+    @case ('tipo-instrumento') {
+
+    @if( referenciaInstrumento()) {
+    <div class="campo">
+
+      <label>
+        Nombre
+      </label>
+      <input type="text" formControlName="nombre">
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Descripcion
+      </label>
+      <input type="text" formControlName="descripcion">
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Unidad de medida
+      </label>
+      <input type="text" formControlName="unidadMedida">
+    </div>
+    <div class="campo">
+
+      <label>
+        Activo
+      </label>
+      <input type="checkbox" formControlName="activo">
+    </div>
+    <button type="submit" class="btn-aceptar" [disabled]="formulario.invalid">
+      Guardar
+    </button>
+    }
+    @else {
+    <div>
+      <select formControlName="id">
+        <option value="" disabled>
+          Selecciona un tipo de instrumento
+        </option>
+        @for (tipo of tiposInstrumentos(); track tipo.id) {
+        <option [value]="tipo.id">
+          {{ tipo.nombre }}
+        </option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Nombre
+      </label>
+      <input type="text" formControlName="nombre">
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Descripcion
+      </label>
+      <input type="text" formControlName="descripcion">
+    </div>
+
+    <div class="campo">
+
+      <label>
+        Unidad de medida
+      </label>
+      <input type="text" formControlName="unidadMedida">
+    </div>
+    <div class="campo">
+
+      <label>
+        Activo
+      </label>
+      <input type="checkbox" formControlName="activo">
+    </div>
+    <button type="submit" class="btn-aceptar" [disabled]="formulario.invalid">
+      Guardar
+    </button>
+
+    }
+    }
+
     }
 
   </form>

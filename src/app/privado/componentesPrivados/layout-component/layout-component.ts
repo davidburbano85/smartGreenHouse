@@ -42,12 +42,14 @@ export class LayoutComponent {
 
   //contexto global
   contexto = inject(InvernaderoYControlService);//para guardar el invernadero y controlador IoT seleccionado
-  invernadero = viewChild(InvernaderoComponent);
+  invernadero = viewChild(InvernaderoComponent);// para acceder al componente de invernadero ES DECIR PARA PODER LLAMAR A SUS MÉTODOS
+  //VIEWCHILD ES UN DECORADOR QUE PERMITE ACCEDER A UN COMPONENTE HIJO DESDE EL COMPONENTE PADRE.
+  // // EN ESTE CASO, SE UTILIZA PARA ACCEDER AL COMPONENTE DE INVERNADERO Y PODER LLAMAR A SUS MÉTODOS DESDE EL COMPONENTE LAYOUT.
   controladorIoT = viewChild(ControladorIoTComponent);
   instrumento = viewChild(InstrumentoComponent);
   tipoInstrumento = viewChild(TipoInstrumentoComponent);
   mediciones = viewChild(MedicionesComponent);
-  cargaService = inject(CargaService);
+  cargaService = inject(CargaService);//para mostrar el spinner de carga
 
   //componentes
   activarComponente = false;
@@ -73,7 +75,7 @@ export class LayoutComponent {
   tiposInstrumentos = signal<ITipoInstrumento[]>([]);
   instrumentos = signal<IInstrumento[]>([]);
   formulario = viewChild(FormularioComponent);
-  referenciaInstrumento = signal(false);
+  referenciaInstrumento = signal(false);// conmuta para instrumentos y para tipoinstrumentos
 
   //estado para editar crear y eliminar datos de cada feature
   mostrarFormularioFeature = signal(false);
@@ -257,6 +259,31 @@ export class LayoutComponent {
             break;
           case 'eliminar':
             console.log('🟢 ELIMINANDO INSTRUMENTO, DATOS:', datosInstrumento);
+            break;
+        }
+        this.mostrarFormularioFeature.set(false);
+        this.cerrarVistas();
+        break;
+      }
+      case 'tipo-instrumento': {
+
+        const datosTipoInstrumento = evento.datos as Partial<ITipoInstrumento>;
+        switch (evento.operacion) {
+          case 'crear':
+            console.log('🟢 CREANDO TIPO DE INSTRUMENTO, DATOS:', datosTipoInstrumento);
+            this.tipoInstrumento()?.crearTipoInstrumento(datosTipoInstrumento);
+            break;
+          case 'actualizar':
+            const tipoInstrumentoId = datosTipoInstrumento.id?.toString();
+            if (!tipoInstrumentoId) {
+              console.error('🔴 No se encontró el ID del tipo de instrumento');
+              return;
+            }
+            console.log('🟢 ACTUALIZANDO TIPO DE INSTRUMENTO, DATOS:', datosTipoInstrumento);
+            this.tipoInstrumento()?.actualizarTipoInstrumento(tipoInstrumentoId || '', datosTipoInstrumento);
+            break;
+          case 'eliminar':
+            console.log('🟢 ELIMINANDO TIPO DE INSTRUMENTO, DATOS:', datosTipoInstrumento);
             break;
         }
         this.mostrarFormularioFeature.set(false);

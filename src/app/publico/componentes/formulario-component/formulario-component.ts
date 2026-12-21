@@ -46,6 +46,8 @@ export class FormularioComponent {
   referenciaInstrumento = input<boolean>(false);
 
   instrumentoSeleccionado = input<IInstrumento[]>([]);
+  tipoInstrumentoSeleccionado = input<ITipoInstrumento[]>([]);
+
 
 
   formulario!: FormGroup;
@@ -118,6 +120,16 @@ export class FormularioComponent {
       referencia: instrumento.referencia,
     });
 
+
+  }
+  seleccionarTipoInstrumento(event: Event): void {
+    const id =Number((event.target as HTMLSelectElement).value);
+    const tipoInstrumento = this.tipoInstrumentoSeleccionado().find(item => item.id === id);
+    if (!tipoInstrumento) return;
+    this.formulario.patchValue({
+      tipoInstrumentoId: tipoInstrumento.id,
+      nombre: tipoInstrumento.nombre,
+    });
 
   }
 

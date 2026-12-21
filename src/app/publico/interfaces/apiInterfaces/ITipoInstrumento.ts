@@ -1,5 +1,5 @@
 export interface ITipoInstrumento {
-    id:string;
+    id:number;
     nombre:string;
     descripcion:string;
     unidadMedida:string;

@@ -44,6 +44,7 @@ export class ControladorIoTComponent {
 
   crearControladorIoT(datos: Partial<IControladorIoT>): void {
     const invernaderoId = this.contexto.obtenerInvernaderoId();
+    console.log('ID del invernader en contexto:', invernaderoId);
 
     if (!invernaderoId) {
       console.error('No se puede crear el controlador IoT sin un invernadero seleccionado.');
@@ -60,7 +61,8 @@ export class ControladorIoTComponent {
       ...datos,
       invernaderoId: invernaderoIdNumerico
     };
-
+    delete datosPost.id; // Eliminar el campo id si existe, ya que no debe enviarse al crear un nuevo controlador IoT
+    console.log('post controlador IoT PAYLOAD:', datosPost);
     this.controladorIoTServicio.crear(datosPost).subscribe({
       next: (respuesta) => {
         console.log('✅ RESPUESTA POST:', respuesta);
