@@ -3,5 +3,6 @@
 }
 <app-formulario-component
   [modo]="'editar'"
+  [datosIniciales]="usuarioActual()"
   (enviar)="procesarFormulario($event)">
 </app-formulario-component>

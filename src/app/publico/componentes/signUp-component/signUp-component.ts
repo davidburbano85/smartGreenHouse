@@ -26,10 +26,10 @@ export class SignUpComponent {
 
 
   procesarFormulario(evento: IEventoFormulario): void {
-    this.registrarUsuario(evento.datos.email, evento.datos.password ?? '');
+    this.registrarUsuario(evento.datos.email, evento.datos.password ?? '', evento.datos.nombre ?? '');
   }
 
-  registrarUsuario(email: string | null, password: string): void {
+  registrarUsuario(email: string | null, password: string, nombre: string): void {
 
     if (!email) {
       console.error('❌ El correo es obligatorio');
@@ -40,8 +40,12 @@ export class SignUpComponent {
       console.error('La contraseña es obligatoria');
       return;
     }
+    if(!nombre){
+      console.error('El nombre es obligatorio');
+      return;
+    }
     this.cargaService.mostrar();
-    this.authService.signUp(email, password).pipe(
+    this.authService.signUp(email, password,nombre).pipe(
       switchMap(respuesta => {
         localStorage.setItem('accessToken', respuesta.accessToken);
         return this.usuarioService.obtenerPorId(respuesta.userId);

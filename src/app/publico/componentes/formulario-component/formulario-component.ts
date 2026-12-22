@@ -85,6 +85,10 @@ export class FormularioComponent {
   }
 
   submit(): void {
+    console.log('BOTÓN ACTUALIZAR PRESIONADO');
+
+    console.log('Formulario válido:', this.formulario.valid);
+    console.log('Datos:', this.formulario.getRawValue());
     this.enviar.emit({
       modo: this.modo()!,
       datos: this.formulario.getRawValue()
@@ -92,7 +96,7 @@ export class FormularioComponent {
   }
 
   submitFeatures(): void {
-    
+
 
 
     console.log('🟡 formulario:', this.formulario);
@@ -112,7 +116,7 @@ export class FormularioComponent {
   }
 
   seleccionarInstrumento(event: Event): void {
-    const id =Number((event.target as HTMLSelectElement).value);
+    const id = Number((event.target as HTMLSelectElement).value);
     const instrumento = this.instrumentoSeleccionado().find(item => item.id === id);
     if (!instrumento) return;
     this.formulario.patchValue({
@@ -123,7 +127,7 @@ export class FormularioComponent {
 
   }
   seleccionarTipoInstrumento(event: Event): void {
-    const id =Number((event.target as HTMLSelectElement).value);
+    const id = Number((event.target as HTMLSelectElement).value);
     const tipoInstrumento = this.tipoInstrumentoSeleccionado().find(item => item.id === id);
     if (!tipoInstrumento) return;
     this.formulario.patchValue({
@@ -133,11 +137,11 @@ export class FormularioComponent {
 
   }
 
-  actualizarReferencia(valor:string): void {
-    if (valor.trim() ) {
+  actualizarReferencia(valor: string): void {
+    if (valor.trim()) {
       this.formulario.get('referencia')?.setValue(valor.trim());
     }
   }
 
- 
+
 }

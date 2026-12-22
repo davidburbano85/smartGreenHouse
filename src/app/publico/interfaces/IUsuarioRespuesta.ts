@@ -6,6 +6,8 @@ export interface IUsuarioRespuesta {
   nombre: string;
   email: string;
   password?: string;
+  activo?: boolean;
+  correo?: string; // Alias para email
 }
 
 export interface IEventoFormulario {

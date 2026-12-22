@@ -56,6 +56,7 @@ export class EncabezadoComponent {
         break;
       case 'registrarUsuario':
         // Lógica para ver el perfil
+        this.auth.cerrarSesion();
         this.router.navigate(['/sign']);
         break;
 

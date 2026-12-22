@@ -19,13 +19,23 @@
         <input type="text" formControlName="nombre">
 
       </div>
+      <div class="campo">
 
+        <label>
+          activo
+        </label>
+
+        <input type="checkbox" formControlName="activo">
+
+      </div>
       }
 
       @if (modo() !== 'editar') {
 
       @if (modo() === 'registro') {
       <h3 class="formulario-texto-titulo">Regístrate</h3>
+     
+     
       }
 
       @if (modo() === 'login') {

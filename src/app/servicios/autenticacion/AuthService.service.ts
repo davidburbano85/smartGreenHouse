@@ -22,6 +22,17 @@ export class AuthService {
   private refreshTokenKey = 'refreshToken';
   private userIdKey = 'userId';
 
+loginIa(email: string, password: string): Observable<any> {
+    const loginUrl = `${this.IaUrl}/login`;
+    return this.http.post(
+      loginUrl,
+      {
+        email,
+        password
+      }
+    )
+
+  }
 
   login(email: string, password: string): Observable<IAuthRespuesta> {
     const loginUrl = `${this.apiUrl}/auth/login`;
@@ -41,27 +52,24 @@ export class AuthService {
 
   }
 
-  loginIa(email: string, password: string): Observable<any> {
-    const loginUrl = `${this.IaUrl}/login`;
-    return this.http.post(
-      loginUrl,
-      {
-        email,
-        password
-      }
-    )
+  
 
-  }
-
-  signUp(email: string, password: string): Observable<IAuthRespuesta> {
+  signUp(email: string, password: string, nombre:string): Observable<IAuthRespuesta> {
     const signUpUrl = `${this.signUpUrl}`;
 
     console.log('SignUp URL:', signUpUrl);
 
     return this.http.post<IAuthRespuesta>(signUpUrl, {
       email,
-      password
-    });
+      password,
+      nombre
+    }).pipe(
+      tap(respuesta => {
+        this.guardarSesion(respuesta);
+      })
+    )
+    
+    ;
   }
 
   private guardarSesion(respuesta: IAuthRespuesta): void {

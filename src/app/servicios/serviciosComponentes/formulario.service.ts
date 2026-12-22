@@ -60,8 +60,12 @@ export class FormularioService {
             Validators.required
           ],
           email: [
-            datos?.email ?? '',
+            datos?.correo ?? '',
             [Validators.required, Validators.email]
+          ],
+          activo: [
+            datos?.activo ?? true,
+            Validators.required
           ]
         });
 

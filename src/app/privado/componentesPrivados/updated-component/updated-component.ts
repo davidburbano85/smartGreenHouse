@@ -17,10 +17,14 @@ export class UpdatedComponent {
   private router = inject(Router);
   private usuarioService = inject(UsuarioService);
   private usuarioActualService = inject(UsuarioActualService);
+  usuarioActual = this.usuarioActualService.usuarioActual;
+
   cargaService = inject(CargaService);
 
   procesarFormulario(evento: IEventoFormulario): void {
     const usuarioActual = this.usuarioActualService.usuarioActual();
+    console.log("usuario actual: ", usuarioActual);
+    
     if (!usuarioActual) {
       console.error('❌ No hay usuario actual cargado');
       alert('No hay usuario actual cargado. Por favor, inicie sesión nuevamente.');
